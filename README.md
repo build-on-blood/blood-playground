@@ -16,7 +16,10 @@ never leaves the visitor's device.
 - `wasi-host.mjs` — a minimal WASI (preview1) host granting exactly two
   capabilities: print and exit
 - `examples/` — each example's Blood source (`.blood`) beside its compiled
-  module (`.wasm`): Hello, FizzBuzz, Fibonacci, Word Play, Shapes
+  module (`.wasm`): Hello, FizzBuzz, Fibonacci, Word Play, Shapes, plus
+  four spells from the Blood Grimoire — Blood Strike, Heart Strike,
+  Mark of Blood, Blood Tap (Grimoire spells by the blood-grimoire house,
+  adapted for the playground by Alfred; a checksum, not a signature)
 - `examples.json` — the manifest the page loads, including each example's
   expected output
 - `verify_playground.mjs` — the headless check described below
