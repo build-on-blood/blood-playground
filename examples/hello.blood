@@ -1,0 +1,7 @@
+namespace hello
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("Hello, Blood!\n")?
+    std.sys.Stdio.write_out("This program was written in Blood, compiled to WebAssembly,\n")?
+    std.sys.Stdio.write_out("and it is running right here in the playground.\n")?
+}

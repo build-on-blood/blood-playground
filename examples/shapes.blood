@@ -1,0 +1,25 @@
+namespace shapes
+
+@derive(Copy)
+pub struct Point { x: i64, y: i64 }
+
+@derive(Copy)
+pub enum Shape { Dot, Line { a: Point, b: Point } }
+
+pub fn area(s: Shape) -> i64 {
+    match s {
+        Shape.Line { a, b } => (b.x - a.x) * (b.y - a.y),
+        Shape.Dot => 0,
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let s = Shape.Line { a: Point { x: 1, y: 2 }, b: Point { x: 5, y: 6 } }
+    let out = std.bytes.Bytes.new()
+    out.push_str("Area of the line's box: ")
+    out.push_i64(area(s))
+    out.push_str("\nArea of a dot: ")
+    out.push_i64(area(Shape.Dot))
+    out.push_str("\n")
+    std.sys.Stdio.write_out(out.view_of())?
+}
