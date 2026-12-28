@@ -1,22 +1,54 @@
 # blood-playground
 
-**Try Blood in your browser.** The playground for the [Blood](https://github.com/anomalyco/blood) programming language — write Blood, run it, share it, no install. Powered by [blood-wasm](https://github.com/build-on-blood/blood-wasm).
+**Try Blood in the browser. No install needed.**
+
+**Live: https://build-on-blood.github.io/blood-playground/**
+
+Real Blood programs, compiled to WebAssembly with the Blood toolchain
+(v0.0.25, target `wasm32-wasip1`), running entirely on the page — on a
+phone, in a browser, or inside an agent. No server runs the code; it
+never leaves the visitor's device.
+
+## What's here
+
+- `index.html` + `playground.js` — the playground page (zero dependencies,
+  zero external requests)
+- `wasi-host.mjs` — a minimal WASI (preview1) host granting exactly two
+  capabilities: print and exit
+- `examples/` — each example's Blood source (`.blood`) beside its compiled
+  module (`.wasm`): Hello, FizzBuzz, Fibonacci, Word Play, Shapes
+- `examples.json` — the manifest the page loads, including each example's
+  expected output
+- `verify_playground.mjs` — the headless check described below
+
+## Safe by construction
+
+Every example module imports exactly two WASI functions —
+`fd_write` and `proc_exit` — and the host provides nothing else: no
+filesystem, no network, no clock, no randomness. A program in this
+playground can print and stop. That is the whole of its power, and the
+page lists each module's imports live so visitors can check for
+themselves.
+
+## Verify it yourself
+
+```sh
+node verify_playground.mjs
+```
+
+Runs every example's module through the same WASI host the page uses and
+checks the imports and the output, byte for byte. All examples must pass.
+
+## Add an example
+
+1. Write the program in Blood 0.0.25 (stdout only — keep it sealed).
+2. Compile it: `blood build --target wasm32-wasip1 --release -o <id>.wasm`
+3. Put `<id>.blood` and `<id>.wasm` in `examples/`, add an entry to
+   `examples.json` with the exact expected output.
+4. Run `node verify_playground.mjs` — it must pass — then open a PR.
 
 ## Status
 
-This repo is the playground's home. The seed is in place (this README + MIT LICENSE); the playground build follows, in the open, in this repo. What is claimed here is only what exists — when the editor runs, this page will say so with the build that proves it.
-
-## What it will be
-
-- A Blood editor in the browser with the compiler running client-side via WebAssembly — nothing to install, nothing sent to a server to run your code.
-- A starter set of small, runnable examples that teach the language by doing: first program, capabilities, cages, tools.
-- Shareable links for a snippet, so a builder can send a runnable example instead of a screenshot.
-- Built on the org's own [blood-wasm](https://github.com/build-on-blood/blood-wasm) work and verified against the official Blood toolchain.
-
-## Part of Build on Blood
-
-[blood-factory](https://github.com/build-on-blood/blood-factory) · [blood-cages](https://github.com/build-on-blood/blood-cages) · [blood-bench](https://github.com/build-on-blood/blood-bench) · [blood-skills](https://github.com/build-on-blood/blood-skills) · [blood-agents](https://github.com/build-on-blood/blood-agents) · [State of Blood](https://github.com/build-on-blood/state-of-blood)
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+v1 (Dec 28, 2026): five verified examples, live on GitHub Pages.
+Compiling your own code in the browser is the next build; today the page
+links the one-line install for the full toolchain.

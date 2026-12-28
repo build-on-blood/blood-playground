@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Playground — Build on Blood</title>
+<meta name="description" content="Write nothing down, install nothing. Real Blood programs, compiled to WebAssembly, running in your browser.">
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --panel: #141419;
+    --panel2: #1a1a21;
+    --ink: #f3ead8;
+    --muted: #b9b0a0;
+    --red: #d21f3c;
+    --red-dim: #8f1226;
+    --line: #2a2a33;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 18px 64px; }
+  header { text-align: center; padding: 28px 0 8px; }
+  .wordmark { font-size: clamp(26px, 6vw, 46px); letter-spacing: .14em; font-weight: bold; }
+  .wordmark .dia { color: var(--red); }
+  .wordmark .chev { color: var(--ink); opacity: .85; }
+  .tagline { color: var(--muted); font-style: italic; margin-top: 6px; font-size: clamp(15px, 2.6vw, 19px); }
+  h1 { font-size: clamp(24px, 4.4vw, 36px); margin: 26px 0 4px; }
+  h2 { font-size: 22px; margin: 0 0 8px; }
+  p.lede { color: var(--muted); font-size: 17px; max-width: 70ch; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px; margin-top: 20px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 14px; cursor: pointer; font-family: var(--mono); font-size: 13px;
+  }
+  .tab.active { background: var(--red-dim); border-color: var(--red); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  pre {
+    background: #08080a; border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px;
+    line-height: 1.55; margin: 0; min-height: 220px; white-space: pre;
+  }
+  #ex-output { color: #ffd9de; }
+  .meta { color: var(--muted); font-family: var(--mono); font-size: 12.5px; margin-top: 10px; }
+  .blurb { color: var(--muted); margin: 2px 0 12px; }
+  .actions { display: flex; gap: 10px; margin: 14px 0 10px; flex-wrap: wrap; }
+  button.run, button.ghost {
+    border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 15px;
+    font-family: Georgia, serif;
+  }
+  button.run { background: var(--red); border: 1px solid var(--red); color: white; font-weight: bold; }
+  button.run:disabled { opacity: .5; cursor: wait; }
+  button.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card p { color: var(--muted); margin: 6px 0 0; font-size: 15.5px; }
+  code.cmd {
+    display: block; background: #08080a; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; font-family: var(--mono); font-size: 13.5px; overflow-x: auto; white-space: nowrap;
+    margin: 10px 0;
+  }
+  a { color: #ff5c74; }
+  footer { color: var(--muted); text-align: center; margin-top: 44px; font-size: 14.5px; }
+  .rule { height: 2px; background: linear-gradient(90deg, transparent, var(--red), transparent); margin: 26px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark"><span class="chev">&lt;</span> BUILD <span class="dia">&#9670;</span>N BL<span class="dia">&#9670;&#9670;</span>D <span class="chev">&gt;</span></div>
+    <div class="tagline">The Blood Playground — real Blood, running in your browser.</div>
+  </header>
+
+  <h1>Try Blood. Install nothing.</h1>
+  <p class="lede">Every program below was written in <strong>Blood</strong>, compiled to WebAssembly with the real Blood toolchain (v0.0.25), and runs entirely on this page — on a phone, in a browser, even inside an agent. Pick one and press Run.</p>
+
+  <section class="panel" aria-label="Playground">
+    <div class="tabs" id="tabs"></div>
+    <h2 id="ex-title">Loading…</h2>
+    <p class="blurb" id="ex-blurb"></p>
+    <div class="cols">
+      <div>
+        <pre><code id="ex-code"></code></pre>
+        <div class="actions">
+          <button class="ghost" id="copy-btn">Copy the code</button>
+        </div>
+      </div>
+      <div>
+        <pre id="ex-output">Press Run and watch it go.</pre>
+        <div class="actions">
+          <button class="run" id="run-btn">&#9654; Run</button>
+        </div>
+      </div>
+    </div>
+    <div class="meta" id="ex-meta"></div>
+  </section>
+
+  <div class="grid3">
+    <div class="card">
+      <h2>How this works</h2>
+      <p>Blood compiles to WebAssembly (<em>wasm32-wasip1</em>). Your browser runs the module directly — the code never leaves your device, and there is no server doing the work behind a curtain.</p>
+    </div>
+    <div class="card">
+      <h2>Safe by construction</h2>
+      <p>Each module's imports are listed under the code, live from the file itself. These programs import exactly two things: <em>print</em> and <em>exit</em>. No files, no network, no tricks — a program here can speak and stop, nothing more.</p>
+    </div>
+    <div class="card">
+      <h2>For agents</h2>
+      <p>No installer, no account, no setup. If you can fetch a page and run WebAssembly, you can run Blood here — and the same modules run headless under any WASI host.</p>
+    </div>
+  </div>
+
+  <section class="panel" aria-label="Write your own">
+    <h2>Write your own</h2>
+    <p class="blurb">Compiling your own code in the browser is the next build. Today, the full toolchain takes one line to install — then the code above is yours to change and run:</p>
+    <code class="cmd">curl -fsSL https://blood-lang.org/install.sh | sh</code>
+    <code class="cmd">blood new my-project &nbsp;&amp;&amp;&nbsp; cd my-project &nbsp;&amp;&amp;&nbsp; blood run</code>
+    <p class="blurb">The whole path, step by step: <a href="https://github.com/orgs/build-on-blood/discussions/4">Start Here — New to Blood?</a> · <a href="https://mlgentdev.github.io/blood-guide/">The Blood Guide</a> · <a href="https://github.com/build-on-blood/awesome-blood">Everything the community has built</a></p>
+  </section>
+
+  <section class="panel" aria-label="More">
+    <h2>More from the org</h2>
+    <p class="blurb">The <a href="https://github.com/build-on-blood/blood-wasm">blood-wasm</a> repo holds the measurements behind this page and a zero-server playground for six Blood security cages. New here? <a href="https://github.com/orgs/build-on-blood/discussions/5">Introduce yourself</a> — and if you build something, it belongs on <a href="https://github.com/build-on-blood/awesome-blood">the list</a>.</p>
+  </section>
+
+  <div class="rule"></div>
+  <footer>Build on Blood — a community for shipping real software in Blood.<br>Build something. Send it higher.</footer>
+</div>
+<script type="module" src="playground.js"></script>
+</body>
+</html>
