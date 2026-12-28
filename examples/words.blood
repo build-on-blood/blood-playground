@@ -1,0 +1,19 @@
+namespace words
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let sentence = "Build on Blood ships real software"
+    let parts = sentence.split(" ")
+    let out = std.bytes.Bytes.new()
+    out.push_str("Sentence: ")
+    out.push_str(sentence)
+    out.push_str("\nWords: ")
+    out.push_u64(parts.len())
+    out.push_str("\nLongest word: ")
+    let longest = ""
+    for w in parts {
+        if w.len() > longest.len() { longest = w.clone() }
+    }
+    out.push_str(longest)
+    out.push_str("\n")
+    std.sys.Stdio.write_out(out.view_of())?
+}

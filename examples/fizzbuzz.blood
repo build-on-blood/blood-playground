@@ -1,0 +1,20 @@
+namespace fizzbuzz
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let out = std.bytes.Bytes.new()
+    let i: i64 = 1
+    while i <= 20 {
+        if i % 15 == 0 {
+            out.push_str("FizzBuzz\n")
+        } else if i % 3 == 0 {
+            out.push_str("Fizz\n")
+        } else if i % 5 == 0 {
+            out.push_str("Buzz\n")
+        } else {
+            out.push_i64(i)
+            out.push_str("\n")
+        }
+        i = i + 1
+    }
+    std.sys.Stdio.write_out(out.view_of())?
+}

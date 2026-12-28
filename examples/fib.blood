@@ -1,0 +1,19 @@
+namespace fib
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let out = std.bytes.Bytes.new()
+    out.push_str("First 15 Fibonacci numbers:\n")
+    let a: i64 = 0
+    let b: i64 = 1
+    let n: i64 = 0
+    while n < 15 {
+        out.push_i64(a)
+        out.push_str(" ")
+        let next = a + b
+        a = b
+        b = next
+        n = n + 1
+    }
+    out.push_str("\n")
+    std.sys.Stdio.write_out(out.view_of())?
+}
