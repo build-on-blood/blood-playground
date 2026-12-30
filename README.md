@@ -52,6 +52,6 @@ checks the imports and the output, byte for byte. All examples must pass.
 
 ## Status
 
-v1 (Dec 28, 2026): nine verified examples, live on GitHub Pages.
+v1 (Dec 28, 2026): ten verified examples, live on GitHub Pages.
 Compiling your own code in the browser is the next build; today the page
 links the one-line install for the full toolchain.
