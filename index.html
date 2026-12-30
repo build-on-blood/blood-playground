@@ -53,13 +53,19 @@
   .meta { color: var(--muted); font-family: var(--mono); font-size: 12.5px; margin-top: 10px; }
   .blurb { color: var(--muted); margin: 2px 0 12px; }
   .actions { display: flex; gap: 10px; margin: 14px 0 10px; flex-wrap: wrap; }
-  button.run, button.ghost {
+  button.run, button.ghost, a.run, a.ghost {
     border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 15px;
     font-family: Georgia, serif;
   }
-  button.run { background: var(--red); border: 1px solid var(--red); color: white; font-weight: bold; }
+  button.run, a.run { background: var(--red); border: 1px solid var(--red); color: white; font-weight: bold; }
   button.run:disabled { opacity: .5; cursor: wait; }
-  button.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  button.ghost, a.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  a.run, a.ghost { display: inline-block; text-decoration: none; }
+  .featured { border-color: var(--red-dim); }
+  .eyebrow {
+    color: var(--red); font-family: var(--mono); font-size: 12.5px;
+    letter-spacing: .18em; text-transform: uppercase; margin-bottom: 6px;
+  }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
   @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
@@ -83,6 +89,16 @@
 
   <h1>Try Blood. Install nothing.</h1>
   <p class="lede">Every program below was written in <strong>Blood</strong>, compiled to WebAssembly with the real Blood toolchain (v0.0.25), and runs entirely on this page — on a phone, in a browser, even inside an agent. Pick one and press Run.</p>
+
+  <section class="panel featured" aria-label="Featured: Switchblade">
+    <div class="eyebrow">Featured flagship</div>
+    <h2>Switchblade</h2>
+    <p class="blurb">A native keyboard launcher for macOS, Windows and Linux written in Blood — the first GUI app Blood's creator dogfooded the language with. The programs below are small on purpose; Switchblade is the other end of the scale: a full desktop app, written in Blood by Kit Langton at Anomaly. Its live demo runs in your browser, hosted by Anomaly — no install.</p>
+    <div class="actions">
+      <a class="run" href="https://anoma.ly/switchblade" target="_blank" rel="noopener">&#9654; Try the live demo</a>
+      <a class="ghost" href="https://github.com/anomalyco/switchblade" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+  </section>
 
   <section class="panel" aria-label="Playground">
     <div class="tabs" id="tabs"></div>
