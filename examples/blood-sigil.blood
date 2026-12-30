@@ -379,7 +379,7 @@ pub fn run(input: str) -> (str, u64, u64) {
 // report carries the verdicts.
 pub fn main() -> u8 fails { std.sys.IoError } {
     provide { std.sys.Host } {
-        let input = "rGMTQpyhaDwWTqmw4dcYHj5NPJhtWNhtRW\nTVZbjtaXqBjHhozwPqKomPZ5n2ZhYqU5q6fbYA2abkeq7cp\nrGMTQpyhaDwWTqmw4dcYHj5NPJhtWNhtRX\nsp6JdwovBCsiwnMhXuvZGZtPUoGVj\n"
+        let input = "rGMTQpyhaDwWTqmw4dcYHj5NPJhtWNhtRW\nTVZbjtaXqBjHhozwPqKomPZ5n2ZhYqU5q6fbYA2abkeq7cp\nrGMTQpyhaDwWTqmw4dcYHj5NPJhtWNhtRX\nssiegVVJzbaDSuaeiAAVWcpDqyERu\n"
         let (report, _ok, _invalid) = run(input)
         std.sys.Stdio.write_out(report)?
         0
@@ -418,9 +418,15 @@ test "control bytes are refused first" {
     assert verdict("r4p5 dvZ9") == "INVALID reason=control_char"
 }
 
+// The two seed-form fixtures exercised below are synthetic by
+// construction: each is a base58check encoding of a seed version
+// prefix over the ASCII bytes "SYNTHETIC-TEST-1" and
+// "SYNTHETIC-TEST-2". They are not key material and never were;
+// they stand here so the refusal is exercised on strings of
+// exactly the seed shape.
 test "seeds are refused as bad_shape, on purpose" {
-    assert verdict("sp6JdwovBCsiwnMhXuvZGZtPUoGVj") == "INVALID reason=bad_shape"
-    assert verdict("sEdSJHdnVumf99WfaHTnU8DaQkx5Q4n") == "INVALID reason=bad_shape"
+    assert verdict("ssiegVVJzbaDSuaeiAAVWcpDqyERu") == "INVALID reason=bad_shape"
+    assert verdict("sEdTTdgQBJ2sBW8vq18fD5T3YCEgLqs") == "INVALID reason=bad_shape"
 }
 
 test "X flag violations name themselves" {
@@ -431,7 +437,7 @@ test "X flag violations name themselves" {
 }
 
 test "run skips empty lines and summarizes" {
-    let (report, ok, invalid) = run("r4p5dvZ9qg4Uy5Ct8GZFDkqmvam52rvEML\n\nsp6JdwovBCsiwnMhXuvZGZtPUoGVj\n")
+    let (report, ok, invalid) = run("r4p5dvZ9qg4Uy5Ct8GZFDkqmvam52rvEML\n\nssiegVVJzbaDSuaeiAAVWcpDqyERu\n")
     assert ok == 1 && invalid == 1
     assert report.contains("SIGIL ok=1 invalid=1")
     assert report.contains("INVALID record=2 reason=bad_shape")
@@ -440,11 +446,11 @@ test "run skips empty lines and summarizes" {
 test "rejected content never echoes into the report" {
     // BG-04: a seed-shaped input is key material. The report may
     // name its record and its reason. It must not carry the text.
-    let seed: str = "sp6JdwovBCsiwnMhXuvZGZtPUoGVj"
+    let seed: str = "ssiegVVJzbaDSuaeiAAVWcpDqyERu"
     let (report, _ok, invalid) = run("r4p5dvZ9qg4Uy5Ct8GZFDkqmvam52rvEML\n$seed\n")
     assert invalid == 1
     assert !report.contains(seed)
-    assert !report.contains("address=sp6")
+    assert !report.contains("address=ssi")
     // The same law holds for a corrupted address: the record and
     // the reason stand, the content does not.
     let corrupt: str = "rGMTQpyhaDwWTqmw4dcYHj5NPJhtWNhtRX"
